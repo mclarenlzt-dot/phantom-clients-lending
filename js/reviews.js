@@ -1,5 +1,5 @@
 /* ============================================================
-   reviews.js — Reviews form with localStorage
+   reviews.js — Reviews carousel with localStorage
    ============================================================ */
 
 (function () {
@@ -54,64 +54,152 @@
     localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
   }
 
-  /* ── Render all reviews (DOM-only, no innerHTML) ─────── */
+  /* ── Carousel state ───────────────────────────────────── */
+  let currentSlide = 0;
+  let totalSlides  = 0;
+  let autoTimer    = null;
+
+  /* ── Render carousel slides ───────────────────────────── */
   function renderReviews() {
-    const grid = document.getElementById('reviews-grid');
-    if (!grid) return;
+    const track = document.getElementById('reviews-track');
+    const dotsEl = document.getElementById('carousel-dots');
+    if (!track) return;
 
     const userRevs = getUserReviews();
     const allRevs  = [...DEFAULT_REVIEWS, ...userRevs];
+    totalSlides    = allRevs.length;
 
-    grid.innerHTML = '';
+    track.innerHTML = '';
+    if (dotsEl) dotsEl.innerHTML = '';
 
-    allRevs.forEach(rev => {
-      // Clamp rating to valid range
+    allRevs.forEach((rev, i) => {
       const rating = Math.max(0, Math.min(5, parseInt(rev.rating, 10) || 0));
       const stars  = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+
+      // Slide
+      const slide = document.createElement('div');
+      slide.className = 'review-slide';
 
       const card = document.createElement('div');
       card.className = 'review-card';
 
-      // Header row
-      const header = document.createElement('div');
-      header.style.cssText = 'display:flex;align-items:center;gap:10px;margin-bottom:12px;';
+      // Quote text
+      const quote = document.createElement('p');
+      quote.className = 'review-quote';
+      quote.textContent = rev.text;
+
+      // Author row
+      const author = document.createElement('div');
+      author.className = 'review-author';
 
       const avatar = document.createElement('div');
-      avatar.style.cssText =
-        'width:38px;height:38px;border-radius:50%;background:rgba(107,28,46,0.3);' +
-        'border:1px solid rgba(107,28,46,0.5);display:flex;align-items:center;' +
-        'justify-content:center;font-weight:700;color:#fff;font-size:1rem;flex-shrink:0;';
+      avatar.className = 'review-avatar';
       avatar.textContent = String(rev.name).charAt(0).toUpperCase();
 
       const meta = document.createElement('div');
+      meta.className = 'review-meta';
 
       const nameEl = document.createElement('div');
-      nameEl.style.cssText = 'font-weight:700;color:#fff;font-size:0.9rem;';
+      nameEl.className = 'review-name';
       nameEl.textContent = rev.name;
 
       const starsEl = document.createElement('div');
       starsEl.className = 'stars';
       starsEl.textContent = stars;
 
+      const dateEl = document.createElement('div');
+      dateEl.className = 'review-date';
+      dateEl.textContent = rev.date || '';
+
       meta.appendChild(nameEl);
       meta.appendChild(starsEl);
-      header.appendChild(avatar);
-      header.appendChild(meta);
+      meta.appendChild(dateEl);
 
-      // Review text
-      const p = document.createElement('p');
-      p.style.cssText = 'color:#9CA3AF;font-size:0.825rem;line-height:1.6;';
-      p.textContent = rev.text;
+      author.appendChild(avatar);
+      author.appendChild(meta);
 
-      // Date
-      const date = document.createElement('div');
-      date.style.cssText = 'margin-top:10px;font-size:0.7rem;color:#555;';
-      date.textContent = rev.date || '';
+      card.appendChild(quote);
+      card.appendChild(author);
+      slide.appendChild(card);
+      track.appendChild(slide);
 
-      card.appendChild(header);
-      card.appendChild(p);
-      card.appendChild(date);
-      grid.appendChild(card);
+      // Dot
+      if (dotsEl) {
+        const dot = document.createElement('button');
+        dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', 'Go to review ' + (i + 1));
+        dot.addEventListener('click', () => goToSlide(i));
+        dotsEl.appendChild(dot);
+      }
+    });
+
+    goToSlide(0, false);
+    startAuto();
+  }
+
+  /* ── Navigate carousel ────────────────────────────────── */
+  function goToSlide(idx, animate) {
+    if (idx === undefined) return;
+    currentSlide = ((idx % totalSlides) + totalSlides) % totalSlides;
+
+    const track = document.getElementById('reviews-track');
+    if (track) {
+      if (animate === false) {
+        track.style.transition = 'none';
+      } else {
+        track.style.transition = 'transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+      }
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+    }
+
+    // Update dots
+    document.querySelectorAll('.carousel-dot').forEach((dot, i) => {
+      dot.classList.toggle('active', i === currentSlide);
+    });
+  }
+
+  /* ── Auto-advance ─────────────────────────────────────── */
+  function startAuto() {
+    if (autoTimer) clearInterval(autoTimer);
+    autoTimer = setInterval(() => goToSlide(currentSlide + 1), 5000);
+  }
+
+  function resetAuto() {
+    startAuto();
+  }
+
+  /* ── Arrow buttons ────────────────────────────────────── */
+  function initArrows() {
+    const prev = document.getElementById('prev-review');
+    const next = document.getElementById('next-review');
+
+    if (prev) {
+      prev.addEventListener('click', () => {
+        goToSlide(currentSlide - 1);
+        resetAuto();
+      });
+    }
+    if (next) {
+      next.addEventListener('click', () => {
+        goToSlide(currentSlide + 1);
+        resetAuto();
+      });
+    }
+  }
+
+  /* ── Review form toggle ───────────────────────────────── */
+  function initFormToggle() {
+    const btn   = document.getElementById('review-toggle-btn');
+    const panel = document.getElementById('review-form-panel');
+    if (!btn || !panel) return;
+
+    btn.addEventListener('click', () => {
+      const isOpen = panel.classList.contains('open');
+      panel.classList.toggle('open');
+      btn.textContent = isOpen ? '✍ Write a Review' : '✕ Close Form';
+      if (!isOpen) {
+        setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
+      }
     });
   }
 
@@ -171,7 +259,7 @@
     function showNotice(msg, type) {
       if (!notice) return;
       notice.textContent = msg;
-      notice.style.color  = type === 'success' ? '#4ade80' : '#f87171';
+      notice.style.color  = type === 'success' ? '#ff9aad' : '#f87171';
       notice.style.display = 'block';
       setTimeout(() => { notice.style.display = 'none'; }, 3500);
     }
@@ -180,6 +268,8 @@
   /* ── Init ───────────────────────────────────────────── */
   document.addEventListener('DOMContentLoaded', () => {
     renderReviews();
+    initArrows();
+    initFormToggle();
     initForm();
   });
 

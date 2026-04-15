@@ -138,8 +138,8 @@ function initNavbar() {
     ham.addEventListener('click', () => mm.classList.toggle('open'));
   }
 
-  // Download / Get Started buttons scroll to clients
-  $$('.btn-download, .btn-get-started').forEach(btn => {
+  // Get Started buttons scroll to clients
+  $$('.btn-get-started').forEach(btn => {
     btn.addEventListener('click', () => {
       const target = $('#clients');
       if (target) target.scrollIntoView({ behavior: 'smooth' });
@@ -211,75 +211,66 @@ function initParticles() {
 }
 
 /* ============================================================
-   6. TERMINAL TYPING ANIMATION (hero section)
+   6. HERO BADGE ANIMATIONS
    ============================================================ */
-function initTerminal() {
-  const body = $('#terminal-body');
-  if (!body) return;
-
-  const lines = [
-    { type: 'prompt', text: '$ ', cmd: 'phantom-cli connect --server hypixel.net' },
-    { type: 'ok',     text: '✓ Connected to Hypixel (1.8.9 / 1.20.x)' },
-    { type: 'prompt', text: '$ ', cmd: 'phantom-cli inject --client taunahi-v4' },
-    { type: 'info',   text: '→ Loading Taunahi v4 modules...' },
-    { type: 'ok',     text: '✓ AI pathfinding engine initialized' },
-    { type: 'ok',     text: '✓ Byfron bypass loaded (v2.4.1)' },
-    { type: 'prompt', text: '$ ', cmd: 'phantom-cli farm --mode auto --profit max' },
-    { type: 'warn',   text: '⚠ Anti-cheat status: BYPASSED' },
-    { type: 'ok',     text: '✓ Farming started — ETA: 3h 42m' },
-    { type: 'info',   text: '→ Estimated profit: 8,400,000 coins/hr' },
-  ];
-
-  let lineIdx = 0, charIdx = 0;
-  const cursor = document.createElement('span');
-  cursor.className = 'cursor-blink';
-
-  function appendLine() {
-    if (lineIdx >= lines.length) {
-      // Done — remove cursor
-      if (cursor.parentNode) cursor.remove();
-      return;
-    }
-    const line = lines[lineIdx];
-    const div = document.createElement('div');
-
-    if (line.type === 'prompt') {
-      const sp = document.createElement('span');
-      sp.className = 'prompt';
-      sp.textContent = line.text;
-      div.appendChild(sp);
-      const cmdSpan = document.createElement('span');
-      cmdSpan.className = 'cmd';
-      div.appendChild(cmdSpan);
-      div.appendChild(cursor);
-      body.appendChild(div);
-
-      let ci = 0;
-      const typeTick = setInterval(() => {
-        cmdSpan.textContent += line.cmd[ci++];
-        if (ci >= line.cmd.length) {
-          clearInterval(typeTick);
-          lineIdx++;
-          setTimeout(appendLine, 220);
-        }
-      }, 38);
-
-    } else {
-      div.className = line.type;
-      div.textContent = line.text;
-      body.appendChild(div);
-      lineIdx++;
-      setTimeout(appendLine, 250);
-    }
-
-    body.scrollTop = body.scrollHeight;
+function initHeroBadgeAnimations() {
+  // CRACK + FREE split typewriter
+  const badgeCrack = document.getElementById('badge-crack');
+  const badgeFree  = document.getElementById('badge-free');
+  if (badgeCrack && badgeFree) {
+    setTimeout(() => {
+      badgeCrack.style.transition = 'opacity 0.4s ease';
+      badgeCrack.style.opacity = '1';
+    }, 800);
+    setTimeout(() => {
+      badgeFree.style.transition = 'opacity 0.4s ease';
+      badgeFree.style.opacity = '1';
+    }, 1500);
   }
 
-  appendLine();
+  // Server cycling: HYPIXEL ↔ DONUT SMP
+  const serverName = document.getElementById('server-name');
+  if (serverName) {
+    const servers = ['HYPIXEL', 'DONUT SMP'];
+    let idx = 0;
+    setInterval(() => {
+      serverName.style.transition = 'opacity 0.3s ease';
+      serverName.style.opacity = '0';
+      setTimeout(() => {
+        idx = (idx + 1) % servers.length;
+        serverName.textContent = servers[idx];
+        serverName.style.opacity = '1';
+      }, 320);
+    }, 2800);
+  }
 }
 
 /* ============================================================
-   7. STATS COUNTER
+   7. HERO SUBTITLE ROTATION
+   ============================================================ */
+function initSubtitleRotation() {
+  const el = document.getElementById('hero-sub-text');
+  if (!el) return;
+
+  const phrases = [
+    'The Best Free &amp; Undetected Minecraft Clients for Hypixel.',
+    'Stop overpaying for bad scripts — get the best scripts on the market, for a great price.',
+    'Surpass friends who\'ve been playing for years, in just a few weeks.'
+  ];
+
+  let idx = 0;
+  setInterval(() => {
+    el.style.opacity = '0';
+    setTimeout(() => {
+      idx = (idx + 1) % phrases.length;
+      el.innerHTML = phrases[idx];
+      el.style.opacity = '1';
+    }, 420);
+  }, 3600);
+}
+
+/* ============================================================
+   8. STATS COUNTER
    ============================================================ */
 function initStatsCounter() {
   const items = $$('.stat-number[data-target]');
@@ -314,6 +305,9 @@ function initStatsCounter() {
     }
   }
 
+  // Only animate the first set of stats (not the duplicates for marquee loop)
+  const firstHalf = items.slice(0, Math.ceil(items.length / 2));
+
   const obs = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
@@ -322,11 +316,11 @@ function initStatsCounter() {
     });
   }, { threshold: 0.3 });
 
-  items.forEach(el => obs.observe(el));
+  firstHalf.forEach(el => obs.observe(el));
 }
 
 /* ============================================================
-   8. GSAP SCROLL ANIMATIONS
+   9. GSAP SCROLL ANIMATIONS
    ============================================================ */
 function initAnimations() {
   if (typeof gsap === 'undefined') return;
@@ -338,13 +332,12 @@ function initAnimations() {
   tl.from('.hero-badges',    { y: 30, opacity: 0, duration: 0.6 })
     .from('.hero-title',     { y: 50, opacity: 0, duration: 0.8 }, '-=0.2')
     .from('.hero-sub',       { y: 30, opacity: 0, duration: 0.6 }, '-=0.4')
-    .from('.hero-cta-btns',  { y: 20, opacity: 0, duration: 0.5 }, '-=0.3')
-    .from('.terminal',       { x: 60, opacity: 0, duration: 0.8 }, '-=0.6');
+    .from('.hero-cta-btns',  { y: 20, opacity: 0, duration: 0.5 }, '-=0.3');
 
   // Stats strip
-  gsap.from('.stat-item', {
+  gsap.from('.stat-marquee-item', {
     scrollTrigger: { trigger: '.stats-strip', start: 'top 80%' },
-    y: 40, opacity: 0, stagger: 0.15, duration: 0.7, ease: 'power3.out'
+    y: 40, opacity: 0, stagger: 0.08, duration: 0.6, ease: 'power3.out'
   });
 
   // Clients section header
@@ -353,10 +346,10 @@ function initAnimations() {
     y: 30, opacity: 0, stagger: 0.12, duration: 0.7, ease: 'power3.out'
   });
 
-  // Client cards stagger
+  // Client card
   gsap.from('.client-card', {
     scrollTrigger: { trigger: '#clients-grid', start: 'top 85%' },
-    y: 50, opacity: 0, stagger: 0.15, duration: 0.7, ease: 'power3.out'
+    y: 50, opacity: 0, duration: 0.8, ease: 'power3.out'
   });
 
   // Guide steps
@@ -366,15 +359,9 @@ function initAnimations() {
   });
 
   // Reviews
-  gsap.from('.review-card', {
+  gsap.from('.reviews-carousel', {
     scrollTrigger: { trigger: '#reviews', start: 'top 80%' },
-    y: 40, opacity: 0, stagger: 0.12, duration: 0.65, ease: 'power3.out'
-  });
-
-  // Review form
-  gsap.from('.review-form-wrap', {
-    scrollTrigger: { trigger: '.review-form-wrap', start: 'top 85%' },
-    y: 30, opacity: 0, duration: 0.6, ease: 'power3.out'
+    y: 40, opacity: 0, duration: 0.7, ease: 'power3.out'
   });
 
   // Parallax on glow orbs
@@ -465,7 +452,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollProgress();
   initNavbar();
   initParticles();
-  initTerminal();
+  initHeroBadgeAnimations();
+  initSubtitleRotation();
   initStatsCounter();
   initModal();
   initEasterEgg();
