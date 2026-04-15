@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Phantom Clients — the best free & undetected Minecraft clients for Hypixel. Crack + Free." />
+  <title>Phantom Clients — Best Hypixel Minecraft Clients</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              accent:  '#6B1C2E',
+              'accent-bright': '#8B2540',
+              'bg-base':    '#0D0D0D',
+              'bg-card':    '#141414',
+              'bg-surface': '#1A1A1A',
+            },
+            fontFamily: {
+              sans: ['Inter', 'Segoe UI', 'sans-serif'],
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- GSAP + ScrollTrigger (add integrity hashes from cdnjs.com/libraries/gsap before going live) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/custom.css" />
+</head>
+<body>
+
+<!-- ── Scroll Progress ─────────────────────────────────────── -->
+<div id="scroll-progress"></div>
+
+<!-- ── Custom Cursor ──────────────────────────────────────── -->
+<div id="cursor-dot"></div>
+<div id="cursor-glow"></div>
+
+<!-- ── Preloader ──────────────────────────────────────────── -->
+<div id="preloader">
+  <div class="logo-text">👻 Phantom Clients</div>
+  <div class="preloader-bar-wrap">
+    <div class="preloader-bar"></div>
+  </div>
+  <p style="font-size:0.75rem;color:#555;letter-spacing:0.08em;">LOADING…</p>
+</div>
+
+<!-- ── Easter Egg ─────────────────────────────────────────── -->
+<div id="easter-egg">
+  <div class="ee-title">👻 You found it!</div>
+  <p style="color:#9CA3AF;font-size:1rem;">Konami Code activated. You are a true gamer.</p>
+  <p style="color:#555;font-size:0.8rem;margin-top:8px;">↑ ↑ ↓ ↓ ← → ← → B A</p>
+  <p style="color:#555;font-size:0.75rem;margin-top:4px;">Click anywhere to close</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════════════════════ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-[9000]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+
+      <!-- Logo -->
+      <a class="flex items-center gap-2" style="cursor:pointer;">
+        <span style="font-size:1.5rem;">👻</span>
+        <span style="font-size:1.0625rem;font-weight:800;letter-spacing:0.04em;color:#fff;">
+          Phantom<span style="color:#8B2540;">Clients</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-8">
+        <span class="nav-link" data-section="hero">Home</span>
+        <span class="nav-link" data-section="clients">Clients</span>
+        <span class="nav-link" data-section="guide">Guide</span>
+        <span class="nav-link" data-section="reviews">Reviews</span>
+      </div>
+
+      <!-- CTA -->
+      <div class="hidden md:flex items-center gap-3">
+        <button class="btn-accent btn-download">Download</button>
+      </div>
+
+      <!-- Hamburger -->
+      <button id="hamburger" class="md:hidden flex flex-col gap-1.5 p-2" style="cursor:pointer;">
+        <span style="display:block;width:22px;height:2px;background:#fff;border-radius:99px;"></span>
+        <span style="display:block;width:22px;height:2px;background:#fff;border-radius:99px;"></span>
+        <span style="display:block;width:22px;height:2px;background:#fff;border-radius:99px;"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu">
+    <span class="nav-link" data-section="hero">Home</span>
+    <span class="nav-link" data-section="clients">Clients</span>
+    <span class="nav-link" data-section="guide">Guide</span>
+    <span class="nav-link" data-section="reviews">Reviews</span>
+    <button class="btn-accent btn-download mt-2" style="width:100%;padding:0.65rem;">Download</button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════
+     HERO SECTION
+══════════════════════════════════════════════════════════ -->
+<section id="hero">
+  <!-- Particles -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Grid bg -->
+  <div class="grid-bg"></div>
+
+  <!-- Glow orbs -->
+  <div class="glow-orb glow-orb-1"></div>
+  <div class="glow-orb glow-orb-2"></div>
+
+  <!-- Content -->
+  <div class="hero-content max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-24 pb-16">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+      <!-- Left: Text -->
+      <div>
+        <!-- Badges -->
+        <div class="hero-badges flex flex-wrap gap-2 mb-6">
+          <span class="badge badge-green">
+            <span style="width:6px;height:6px;border-radius:50%;background:#4ade80;display:inline-block;"></span>
+            UNDETECTED
+          </span>
+          <span class="badge badge-accent">CRACK + FREE</span>
+          <span class="badge badge-orange">HYPIXEL</span>
+        </div>
+
+        <!-- Title -->
+        <h1 class="hero-title mb-4">
+          Phantom<br>Clients
+        </h1>
+
+        <!-- Sub -->
+        <p class="hero-sub mb-8">
+          The Best Free &amp; Undetected Minecraft Clients for Hypixel.<br>
+          <span style="color:#6B1C2E;font-weight:600;">Zero risk. Maximum gains.</span>
+        </p>
+
+        <!-- CTAs -->
+        <div class="hero-cta-btns flex flex-wrap gap-3">
+          <button class="btn-accent btn-get-started" style="padding:0.75rem 2rem;font-size:1rem;">
+            Get Started →
+          </button>
+          <button class="btn-outline btn-view-clients" style="padding:0.75rem 1.75rem;font-size:1rem;">
+            View Clients
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Terminal -->
+      <div>
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span class="t-dot t-red"></span>
+            <span class="t-dot t-yellow"></span>
+            <span class="t-dot t-green"></span>
+            <span style="margin-left:8px;font-size:0.7rem;color:#555;font-family:monospace;">
+              phantom-cli v4.2.0 — Taunahi Farm Runner
+            </span>
+          </div>
+          <div class="terminal-body" id="terminal-body"></div>
+        </div>
+
+        <!-- Under terminal hint -->
+        <p style="font-size:0.7rem;color:#555;margin-top:8px;text-align:center;letter-spacing:0.06em;">
+          ▲ LIVE PREVIEW SCRIPT INCOMING — PLACEHOLDER DEMO
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     STATS STRIP
+══════════════════════════════════════════════════════════ -->
+<div class="stats-strip">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 md:grid-cols-4 divide-x divide-[rgba(107,28,46,0.25)]">
+      <div class="stat-item">
+        <div class="stat-number" data-target="10000" data-suffix="+">0</div>
+        <div class="stat-label">Active Users</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="99.9" data-suffix="%">0%</div>
+        <div class="stat-label">Uptime</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="24" data-suffix="/7">0</div>
+        <div class="stat-label">Support</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="50" data-suffix="+">0</div>
+        <div class="stat-label">Features</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     CLIENTS SECTION
+══════════════════════════════════════════════════════════ -->
+<section id="clients" class="section-pad">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Header -->
+    <div class="text-center mb-12">
+      <div class="section-label mb-3">Our Arsenal</div>
+      <h2 class="section-title mb-4">Available Clients</h2>
+      <p class="section-sub" style="color:#9CA3AF;max-width:520px;margin:0 auto;font-size:0.9375rem;line-height:1.65;">
+        Hand-picked, tested, and continuously updated clients to keep you ahead on Hypixel.
+      </p>
+    </div>
+
+    <!-- Cards Grid -->
+    <div id="clients-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <!-- Card 1: Taunahi v4 -->
+      <div class="client-card" data-modal="taunahi">
+        <div class="client-card-thumb">
+          <div class="client-card-thumb-inner">🤖</div>
+          <span class="status-badge status-undetected">UNDETECTED</span>
+        </div>
+        <div class="client-card-body">
+          <div class="client-name">Taunahi v4</div>
+          <p class="client-desc">Advanced Hypixel farming bot with AI pathfinding and auto-detection bypass.</p>
+          <div class="client-tags">
+            <span class="tag">Hypixel</span>
+            <span class="tag">Farming</span>
+            <span class="tag">Bot</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Phantom Client -->
+      <div class="client-card">
+        <div class="client-card-thumb">
+          <div class="client-card-thumb-inner">👻</div>
+          <span class="status-badge status-free">FREE</span>
+        </div>
+        <div class="client-card-body">
+          <div class="client-name">Phantom Client</div>
+          <p class="client-desc">Free Minecraft ghost client for Hypixel with PvP modules and bypass.</p>
+          <div class="client-tags">
+            <span class="tag">Ghost</span>
+            <span class="tag">PvP</span>
+            <span class="tag">Bypass</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Crystal Client -->
+      <div class="client-card">
+        <div class="client-card-thumb">
+          <div class="client-card-thumb-inner">💎</div>
+          <span class="status-badge status-crack">CRACK</span>
+        </div>
+        <div class="client-card-body">
+          <div class="client-name">Crystal Client</div>
+          <p class="client-desc">Crystal PvP automation and utilities for competitive Hypixel gameplay.</p>
+          <div class="client-tags">
+            <span class="tag">Crystal</span>
+            <span class="tag">PvP</span>
+            <span class="tag">Combat</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Wurst+3 -->
+      <div class="client-card">
+        <div class="client-card-thumb">
+          <div class="client-card-thumb-inner">⚡</div>
+          <span class="status-badge status-free">FREE</span>
+        </div>
+        <div class="client-card-body">
+          <div class="client-name">Wurst+3</div>
+          <p class="client-desc">Open-source Minecraft hacked client with a massive module library.</p>
+          <div class="client-tags">
+            <span class="tag">Open-Source</span>
+            <span class="tag">Utility</span>
+            <span class="tag">Hacks</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Hint -->
+    <p style="text-align:center;color:#555;font-size:0.75rem;margin-top:20px;letter-spacing:0.06em;">
+      👆 Click on <strong style="color:#8B2540;">Taunahi v4</strong> to explore its ecosystem
+    </p>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     GUIDE SECTION
+══════════════════════════════════════════════════════════ -->
+<section id="guide" class="section-pad" style="background:#0f0f0f;">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-12">
+      <div class="section-label mb-3">Quick Start</div>
+      <h2 class="section-title mb-4">How to Get Started</h2>
+      <p style="color:#9CA3AF;max-width:460px;margin:0 auto;font-size:0.9375rem;line-height:1.65;">
+        Up and running in three simple steps.
+      </p>
+    </div>
+
+    <!-- Steps -->
+    <div class="flex flex-col gap-6">
+
+      <!-- Step 1 -->
+      <div class="step-card flex gap-5 items-start">
+        <div class="step-number">1</div>
+        <div>
+          <h3 style="font-size:1.125rem;font-weight:700;color:#fff;margin-bottom:6px;">
+            Download Your Client
+          </h3>
+          <p style="color:#9CA3AF;font-size:0.875rem;line-height:1.65;">
+            Browse the <a onclick="document.getElementById('clients').scrollIntoView({behavior:'smooth'})"
+              style="color:#8B2540;cursor:pointer;text-decoration:underline;">Clients</a> section and
+            click the card of your choice. Hit <strong style="color:#fff;">Download</strong> and save the
+            <code style="background:rgba(255,255,255,0.07);padding:2px 6px;border-radius:4px;font-size:0.8rem;">.jar</code>
+            or archive to your machine.
+          </p>
+        </div>
+      </div>
+
+      <!-- Connector -->
+      <div class="step-connector"></div>
+
+      <!-- Step 2 -->
+      <div class="step-card flex gap-5 items-start">
+        <div class="step-number">2</div>
+        <div>
+          <h3 style="font-size:1.125rem;font-weight:700;color:#fff;margin-bottom:6px;">
+            Install &amp; Configure
+          </h3>
+          <p style="color:#9CA3AF;font-size:0.875rem;line-height:1.65;">
+            Launch the installer or drag the
+            <code style="background:rgba(255,255,255,0.07);padding:2px 6px;border-radius:4px;font-size:0.8rem;">.jar</code>
+            into your Minecraft mods folder. Open the client configuration panel and set your
+            Hypixel server address and preferred modules.
+          </p>
+        </div>
+      </div>
+
+      <!-- Connector -->
+      <div class="step-connector"></div>
+
+      <!-- Step 3 -->
+      <div class="step-card flex gap-5 items-start">
+        <div class="step-number">3</div>
+        <div>
+          <h3 style="font-size:1.125rem;font-weight:700;color:#fff;margin-bottom:6px;">
+            Join &amp; Dominate
+          </h3>
+          <p style="color:#9CA3AF;font-size:0.875rem;line-height:1.65;">
+            Start Minecraft, connect to
+            <strong style="color:#fff;">mc.hypixel.net</strong>, and activate your modules.
+            Our clients are actively maintained to stay undetected — update regularly for the
+            best experience.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Tip box -->
+    <div style="background:rgba(107,28,46,0.1);border:1px solid rgba(107,28,46,0.35);
+         border-radius:12px;padding:1.25rem 1.5rem;margin-top:2.5rem;display:flex;gap:12px;align-items:flex-start;">
+      <span style="font-size:1.25rem;flex-shrink:0;">💡</span>
+      <p style="color:#9CA3AF;font-size:0.8125rem;line-height:1.6;">
+        <strong style="color:#fff;">Pro tip:</strong> Always run our clients on an alt account first
+        to verify compatibility with the current anti-cheat build before using on your main.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     REVIEWS SECTION
+══════════════════════════════════════════════════════════ -->
+<section id="reviews" class="section-pad">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-12">
+      <div class="section-label mb-3">Community</div>
+      <h2 class="section-title mb-4">What Players Say</h2>
+      <p style="color:#9CA3AF;max-width:460px;margin:0 auto;font-size:0.9375rem;line-height:1.65;">
+        Real feedback from our community of Hypixel players.
+      </p>
+    </div>
+
+    <!-- Reviews Grid -->
+    <div id="reviews-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Populated by reviews.js -->
+    </div>
+
+    <!-- Leave a Review Form -->
+    <div class="review-form-wrap">
+      <h3 style="font-size:1.25rem;font-weight:700;color:#fff;margin-bottom:1.25rem;">
+        Leave a Review
+      </h3>
+      <form id="review-form">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <div>
+            <label style="display:block;font-size:0.8125rem;color:#9CA3AF;margin-bottom:6px;">Your Name</label>
+            <input id="review-name" type="text" class="form-input" placeholder="xNightGhost" maxlength="40" />
+          </div>
+          <div>
+            <label style="display:block;font-size:0.8125rem;color:#9CA3AF;margin-bottom:6px;">Rating</label>
+            <div class="star-select">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+          </div>
+        </div>
+        <div class="mb-5">
+          <label style="display:block;font-size:0.8125rem;color:#9CA3AF;margin-bottom:6px;">Your Review</label>
+          <textarea id="review-text" class="form-input" rows="3" maxlength="400"
+            placeholder="Share your experience with Phantom Clients…"
+            style="resize:vertical;"></textarea>
+        </div>
+        <div id="review-notice" style="display:none;font-size:0.8125rem;margin-bottom:12px;"></div>
+        <button type="submit" class="btn-accent" style="padding:0.65rem 2rem;">
+          Submit Review
+        </button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+
+      <!-- Logo -->
+      <div class="flex items-center gap-2">
+        <span style="font-size:1.4rem;">👻</span>
+        <span style="font-size:1rem;font-weight:800;letter-spacing:0.04em;color:#fff;">
+          Phantom<span style="color:#8B2540;">Clients</span>
+        </span>
+      </div>
+
+      <!-- Nav -->
+      <div class="flex flex-wrap items-center gap-6">
+        <span class="nav-link" data-section="hero" style="font-size:0.8125rem;">Home</span>
+        <span class="nav-link" data-section="clients" style="font-size:0.8125rem;">Clients</span>
+        <span class="nav-link" data-section="guide" style="font-size:0.8125rem;">Guide</span>
+        <span class="nav-link" data-section="reviews" style="font-size:0.8125rem;">Reviews</span>
+      </div>
+
+      <!-- Social -->
+      <div class="flex gap-3">
+        <!-- Discord -->
+        <a href="#" class="social-icon" title="Discord">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/>
+          </svg>
+        </a>
+        <!-- Telegram -->
+        <a href="#" class="social-icon" title="Telegram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          </svg>
+        </a>
+        <!-- GitHub -->
+        <a href="#" class="social-icon" title="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+
+    <div class="divider mt-8 mb-6"></div>
+
+    <p style="text-align:center;font-size:0.75rem;color:#555;letter-spacing:0.06em;">
+      © 2026 Phantom Clients. All rights reserved. &nbsp;·&nbsp;
+      <span style="color:#333;">For educational purposes only.</span>
+    </p>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════════════════════
+     TAUNAHI v4 MODAL
+══════════════════════════════════════════════════════════ -->
+<div id="modal-overlay">
+  <div class="modal-box">
+
+    <!-- Close -->
+    <button id="modal-close"
+      style="position:absolute;top:1.25rem;right:1.25rem;background:rgba(255,255,255,0.07);
+             border:1px solid rgba(255,255,255,0.1);border-radius:8px;width:34px;height:34px;
+             color:#9CA3AF;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;
+             justify-content:center;transition:background 0.2s,color 0.2s;"
+      onmouseover="this.style.background='rgba(107,28,46,0.4)';this.style.color='#fff';"
+      onmouseout="this.style.background='rgba(255,255,255,0.07)';this.style.color='#9CA3AF';">
+      ✕
+    </button>
+
+    <!-- Header -->
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:1.75rem;">
+      <div style="width:56px;height:56px;border-radius:14px;background:rgba(107,28,46,0.25);
+           border:1px solid rgba(107,28,46,0.5);display:flex;align-items:center;
+           justify-content:center;font-size:1.75rem;">🤖</div>
+      <div>
+        <h2 style="font-size:1.5rem;font-weight:800;color:#fff;margin-bottom:4px;">
+          Taunahi v4 Ecosystem
+        </h2>
+        <div style="display:flex;gap:8px;">
+          <span class="badge badge-green" style="font-size:0.65rem;">UNDETECTED</span>
+          <span class="badge badge-accent" style="font-size:0.65rem;">AI POWERED</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Coming Soon Banner -->
+    <div style="background:linear-gradient(135deg,rgba(107,28,46,0.25),rgba(107,28,46,0.08));
+         border:1px solid rgba(107,28,46,0.4);border-radius:12px;padding:1.5rem;
+         text-align:center;margin-bottom:1.5rem;">
+      <div style="font-size:2rem;margin-bottom:8px;">🚧</div>
+      <h3 style="font-size:1.25rem;font-weight:700;color:#fff;margin-bottom:6px;">Coming Soon</h3>
+      <p style="color:#9CA3AF;font-size:0.875rem;line-height:1.6;">
+        The full Taunahi v4 ecosystem page is currently in development.<br>
+        Full documentation, download links, and configuration guides will be available here.
+      </p>
+    </div>
+
+    <!-- Placeholder content -->
+    <div class="grid grid-cols-2 gap-4 mb-5">
+      <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);
+           border-radius:10px;padding:1rem;">
+        <div style="font-size:0.75rem;color:#555;letter-spacing:0.1em;margin-bottom:4px;">VERSION</div>
+        <div style="font-weight:700;color:#fff;">v4.2.1 (latest)</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);
+           border-radius:10px;padding:1rem;">
+        <div style="font-size:0.75rem;color:#555;letter-spacing:0.1em;margin-bottom:4px;">STATUS</div>
+        <div style="font-weight:700;color:#4ade80;">🟢 Undetected</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);
+           border-radius:10px;padding:1rem;">
+        <div style="font-size:0.75rem;color:#555;letter-spacing:0.1em;margin-bottom:4px;">LAST UPDATE</div>
+        <div style="font-weight:700;color:#fff;">Apr 15, 2026</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);
+           border-radius:10px;padding:1rem;">
+        <div style="font-size:0.75rem;color:#555;letter-spacing:0.1em;margin-bottom:4px;">PRICE</div>
+        <div style="font-weight:700;color:#60a5fa;">FREE</div>
+      </div>
+    </div>
+
+    <!-- Features placeholder -->
+    <h4 style="font-size:0.875rem;font-weight:700;color:#fff;margin-bottom:10px;letter-spacing:0.06em;">
+      PLANNED FEATURES
+    </h4>
+    <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;">
+      <li style="display:flex;align-items:center;gap:10px;color:#9CA3AF;font-size:0.8125rem;">
+        <span style="color:#8B2540;">▸</span> AI Pathfinding Engine v2 — smart route generation
+      </li>
+      <li style="display:flex;align-items:center;gap:10px;color:#9CA3AF;font-size:0.8125rem;">
+        <span style="color:#8B2540;">▸</span> Byfron Anti-Cheat Bypass (updated weekly)
+      </li>
+      <li style="display:flex;align-items:center;gap:10px;color:#9CA3AF;font-size:0.8125rem;">
+        <span style="color:#8B2540;">▸</span> LuaU Script Engine for custom automation
+      </li>
+      <li style="display:flex;align-items:center;gap:10px;color:#9CA3AF;font-size:0.8125rem;">
+        <span style="color:#8B2540;">▸</span> Coin/hr optimizer — up to 12M/hr on Farming Islands
+      </li>
+      <li style="display:flex;align-items:center;gap:10px;color:#9CA3AF;font-size:0.8125rem;">
+        <span style="color:#8B2540;">▸</span> GUI configuration panel with live preview
+      </li>
+    </ul>
+
+    <!-- Notify button -->
+    <button class="btn-accent" style="width:100%;margin-top:1.75rem;padding:0.75rem;"
+      onclick="document.getElementById('modal-overlay').classList.remove('open');
+               document.body.style.overflow='';
+               document.getElementById('reviews').scrollIntoView({behavior:'smooth'});">
+      Notify Me When Ready →
+    </button>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     LIVE SUPPORT CHAT
+══════════════════════════════════════════════════════════ -->
+<button id="chat-btn" title="Live Support">
+  <span style="position:relative;z-index:1;">💬</span>
+  <span class="online-dot"></span>
+</button>
+
+<div id="chat-window">
+  <!-- Header -->
+  <div class="chat-header">
+    <div class="chat-avatar">👻</div>
+    <div>
+      <div style="font-weight:700;color:#fff;font-size:0.875rem;">Phantom Support</div>
+      <div style="display:flex;align-items:center;gap:5px;">
+        <span style="width:7px;height:7px;border-radius:50%;background:#4ade80;"></span>
+        <span style="font-size:0.7rem;color:rgba(255,255,255,0.7);">Online now</span>
+      </div>
+    </div>
+    <button id="chat-close"
+      style="margin-left:auto;background:none;border:none;color:rgba(255,255,255,0.5);
+             font-size:1rem;cursor:pointer;padding:4px;">✕</button>
+  </div>
+
+  <!-- Messages -->
+  <div id="chat-messages" class="chat-messages">
+    <div class="chat-msg bot">👋 Hey! How can we help you today?</div>
+    <div class="chat-msg bot">Feel free to ask about any of our clients or installation help.</div>
+  </div>
+
+  <!-- Input -->
+  <div class="chat-input-row">
+    <input id="chat-input" class="chat-input" type="text" placeholder="Type a message…" />
+    <button id="chat-send" class="chat-send">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <line x1="22" y1="2" x2="11" y2="13"></line>
+        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════════════════════════ -->
+<script src="js/reviews.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>
